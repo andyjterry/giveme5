@@ -158,6 +158,7 @@ function sampleUnique<T>(arr: T[], n: number) {
 export default function Home() {
   const [activeMood, setActiveMood] = useState<Mood>('Easy watch')
   const [picks, setPicks] = useState<Pick[]>([])
+  
   const [selected, setSelected] = useState<Pick | null>(null)
 
   const [englishOnly, setEnglishOnly] = useState(true)
@@ -289,7 +290,7 @@ export default function Home() {
     <main className="min-h-screen bg-zinc-950 text-white">
       <div className="mx-auto max-w-md px-4 py-6">
         <header className="mb-5">
-          <h1 className="text-2xl font-bold">MediaFlix</h1>
+          <h1 className="text-2xl font-bold">Give Me 5 : Movies</h1>
           <p className="mt-1 text-zinc-400">Pick a mood. Get 5 films. Stop scrolling.</p>
         </header>
 
@@ -329,7 +330,7 @@ export default function Home() {
         <section className="mb-4">
           <h2 className="text-sm font-semibold text-zinc-300">Filters</h2>
 
-          <button
+          {/* <button
             type="button"
             onClick={() => {
               setEnglishOnly((v) => !v)
@@ -339,7 +340,7 @@ export default function Home() {
           >
             <span className="font-semibold">English only</span>
             <span className="ml-2 text-zinc-400">{englishOnly ? 'On' : 'Off'}</span>
-          </button>
+          </button> */}
         </section>
 
         <section className="mb-5">
@@ -347,7 +348,7 @@ export default function Home() {
             type="button"
             onClick={() => void getFive(activeMood)}
             disabled={booting || loading}
-            className="w-full rounded-lg bg-white px-4 py-3 text-sm font-semibold text-zinc-950 disabled:opacity-60"
+            className="w-full rounded-lg bg-white px-4 py-3 text-lg font-semibold text-zinc-950 disabled:opacity-60"
           >
             {booting ? 'Setting up…' : loading ? 'Picking 5…' : `Give me 5 (${activeMood})`}
           </button>
@@ -379,11 +380,11 @@ export default function Home() {
                 </div>
 
                 {/* Bottom info overlay */}
-                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/60 to-transparent">
-                  <h3 className="text-sm font-semibold leading-tight line-clamp-2">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-30% to-transparent p-3">
+                  <h3 className="text-sm font-semibold leading-tight line-clamp-2 text-white">
                     {m.title}
                   </h3>
-                  <p className="mt-1 text-xs text-zinc-200/80">
+                  <p className="mt-1 text-xs text-white/80">
                     {m.year}
                     {typeof m.rating === 'number' ? ` · ★ ${m.rating}` : ''}
                   </p>
