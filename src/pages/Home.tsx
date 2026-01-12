@@ -161,7 +161,7 @@ export default function Home() {
   
   const [selected, setSelected] = useState<Pick | null>(null)
 
-  const [englishOnly, setEnglishOnly] = useState(true)
+//   const [englishOnly, setEnglishOnly] = useState(true)
 
   const [loading, setLoading] = useState(false)
   const [booting, setBooting] = useState(true)
@@ -231,7 +231,7 @@ export default function Home() {
       language: 'en-GB',
       sort_by: rules.sortBy ?? 'popularity.desc',
       include_adult: 'false',
-      with_original_language: englishOnly ? 'en' : undefined,
+    //   with_original_language: englishOnly ? 'en' : undefined,
       'vote_average.gte': rules.minRating ?? 0,
       'vote_count.gte': rules.minVotes ?? 0,
       with_genres: includeIds.length ? includeIds.join(',') : undefined,
